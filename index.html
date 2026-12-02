@@ -29,8 +29,26 @@ main{max-width:900px;margin:auto;padding:18px}
 .ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
 button{background:linear-gradient(#e8c36a,#b18a2e);border:none;color:#2a1a00;font-weight:bold;padding:10px 16px;border-radius:24px;cursor:pointer;font-size:14px}
 button:disabled{opacity:.35;cursor:default}button.sec{background:#0007;color:#f5e6c8;border:1px solid #c9a24a}
-.chip{width:52px;height:52px;border-radius:50%;padding:0;font-size:11px;border:4px dashed #fff;color:#fff}
-.k5{background:#c9242f}.k10{background:#2456c9}.k50{background:#e08a1e}.k100{background:#1d8a3a}.k500{background:#6a2bb0}.k1000{background:#222;border-color:#e8c36a}
+.k5{--c:#c9242f;--d:#6e0d16;--s:#fff}.k10{--c:#2456c9;--d:#11296a;--s:#fff}.k50{--c:#e08a1e;--d:#80480a;--s:#fff}.k100{--c:#1d8a3a;--d:#0b431b;--s:#fff}.k500{--c:#6a2bb0;--d:#33115c;--s:#ffe19a}.k1000{--c:#1b1b1b;--d:#000;--s:#e8c36a}
+.chip,.cz{background:radial-gradient(circle,var(--c) 0 47%,var(--s) 48% 51%,var(--c) 52% 64%,transparent 65%),repeating-conic-gradient(var(--c) 0 30deg,var(--s) 30deg 45deg)}
+.chip{width:54px;height:54px;border-radius:50%;padding:0;font-size:11px;border:none;color:#fff;text-shadow:0 1px 2px #000;box-shadow:0 4px 0 var(--d),0 6px 8px #000b;transition:transform .12s}
+.chip:not(:disabled):hover{transform:translateY(-3px)}.chip:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 var(--d),0 2px 4px #000b}
+.cz{display:block;position:absolute;left:0;width:var(--cw);height:var(--ch);border-radius:50%;box-shadow:0 3px 0 var(--d),0 4px 3px #0009}
+.cz.top::after{content:attr(data-v);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:bold;color:#fff;text-shadow:0 1px 2px #000;font-style:normal}
+.cz.fly{position:fixed;z-index:99;pointer-events:none;--cw:40px;--ch:24px}
+.zone{--cw:40px;--ch:24px;display:flex;align-items:flex-end;gap:14px;margin-top:22px;flex-wrap:wrap}
+.rack{flex:1;min-width:230px;display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 7px;padding:14px 12px 6px;background:linear-gradient(#3a2410,#1a0f05);border:2px solid #8a6a2a;border-radius:12px;box-shadow:inset 0 5px 12px #000b;min-height:112px;position:relative;transition:box-shadow .3s}
+.rack::before{content:'手元のチップ';position:absolute;top:-10px;left:12px;font-size:10px;background:#5a3a14;color:#ffe19a;padding:1px 8px;border-radius:6px}
+.rack.win{box-shadow:inset 0 5px 12px #000b,0 0 26px #ffd97a}
+.tower{display:flex;flex-direction:column;align-items:center;gap:6px}.tower small{font-size:10px;color:#e8d6a8;white-space:nowrap}
+.stk{position:relative;width:var(--cw)}.rack .rest{font-size:10px;color:#b9a27a;align-self:center}
+.betspot{width:150px;height:118px;border:2px dashed #ffe19a99;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:4px;position:relative;background:#0002}
+.betspot::before{content:'BET';position:absolute;top:8px;font-size:10px;letter-spacing:3px;color:#ffe19a88}
+.betspot .amt{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:12px;font-weight:bold;color:#ffe19a;white-space:nowrap}
+.mst{position:relative;display:inline-block;--cw:24px;--ch:14px;width:24px;vertical-align:bottom}.mst em{position:absolute;left:50%;transform:translateX(-50%);bottom:-13px;font-size:9px;font-style:normal;color:#fff;white-space:nowrap;text-shadow:0 1px 2px #000}
+.spot b,.sbs b{min-height:34px;padding-bottom:12px}
+.chpS{position:absolute;right:2px;bottom:12px;z-index:2;pointer-events:none}.chpS .mst{--cw:18px;--ch:11px;width:18px}.chpS em{bottom:-11px;font-size:8px}
+#mute{background:none;border:none;font-size:18px;padding:0 0 0 10px;cursor:pointer}
 .yen{font-size:12px;color:#b9a27a;margin-left:6px}.setup{background:#0008;border:1px solid #c9a24a;border-radius:12px;padding:16px;margin-bottom:16px}.setup input{width:120px;padding:7px;border-radius:6px;border:1px solid #c9a24a;background:#111;color:#ffe19a;font-size:15px}.setup label{margin-right:14px;font-size:14px}
 #bet{font-size:16px;color:#ffe19a;min-width:130px}
 .res{font-size:22px;font-weight:bold;text-align:center;min-height:32px;margin-top:10px;color:#fff3c4;text-shadow:0 0 10px #e8c36a}
@@ -76,11 +94,12 @@ details.tip summary{cursor:pointer;color:#e8c36a;font-weight:bold;list-style:non
  .sbgrid{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}.sbs{font-size:11px;min-height:46px}.dome{width:180px;height:90px}
  .ttl{margin-right:104px;font-size:13px}.ctrl button:disabled:not(.chip){display:none}.rules summary{cursor:pointer;color:#e8c36a}
  .die{width:46px;height:46px;font-size:36px;line-height:46px}
+ .chip{width:44px;height:44px;font-size:10px}.zone{--cw:30px;--ch:18px;gap:10px;margin-top:16px}.rack{min-width:0;min-height:90px;padding:12px 8px 4px;gap:6px 4px}.betspot{width:112px;height:88px}.tower small{font-size:9px}
 }
 .setup summary{cursor:pointer;list-style:none}.setup summary::-webkit-details-marker{display:none}
 .rules summary{cursor:pointer;color:#e8c36a;list-style:none}
 </style></head><body>
-<header><h1>SEOUL NIGHT CASINO <small>카지노 · 練習用（架空チップ）</small></h1><div id="bank">₩<b id="money">0</b><span class="yen" id="yen"></span></div></header>
+<header><h1>SEOUL NIGHT CASINO <small>카지노 · 練習用（架空チップ）</small></h1><div id="bank">₩<b id="money">0</b><span class="yen" id="yen"></span><button id="mute" onclick="toggleMute()" title="チップの音">🔊</button></div></header>
 <main id="app"></main>
 <script>
 const $=s=>document.querySelector(s);let bet=0;
@@ -89,7 +108,7 @@ const fmt=n=>n.toLocaleString();
 let rate=8.4,startYen=100000;try{rate=+(localStorage.casinoRate||8.4);startYen=+(localStorage.casinoStart||100000)}catch(e){}
 const yen=w=>'≈¥'+fmt(Math.round(w/rate));
 const exchange=y=>Math.floor(y*rate/5000)*5000; // キャッシャーは最小チップ単位で両替
-function setMoney(v){money=v;try{localStorage.casinoMoney=v}catch(e){}$('#money').textContent=fmt(v);$('#yen').textContent=yen(v)+'（持参 ¥'+fmt(startYen)+' / 収支 '+(v-exchange(startYen)>=0?'+':'−')+'¥'+fmt(Math.abs(Math.round((v-exchange(startYen))/rate)))+'）'}
+function setMoney(v){const old=money;money=v;if(typeof payFx=='function'){if(v>old){payFx(v-old);setTimeout(renderRack,520)}else renderRack()}try{localStorage.casinoMoney=v}catch(e){}$('#money').textContent=fmt(v);$('#yen').textContent=yen(v)+'（持参 ¥'+fmt(startYen)+' / 収支 '+(v-exchange(startYen)>=0?'+':'−')+'¥'+fmt(Math.abs(Math.round((v-exchange(startYen))/rate)))+'）'}
 function hasSetup(){try{return !!localStorage.casinoStart}catch(e){return false}}
 function applySetup(){const y=Math.max(10000,+$('#syen').value||0),r=+$('#srate').value||8.4;startYen=y;rate=r;try{localStorage.casinoStart=y;localStorage.casinoRate=r}catch(e){}setMoney(exchange(y));lobby()}
 setMoney(money);
@@ -129,13 +148,42 @@ function tableShell(title,body){BA.on=false;SB.on=false;MS.on=false;
 }
 /* bet widget */
 
-function betHTML(){return `<div class="ctrl" id="betbox">
- ${[[5000,'5千','k5'],[10000,'1万','k10'],[50000,'5万','k50'],[100000,'10万','k100'],[500000,'50万','k500'],[1000000,'100万','k1000']].map(([v,t,c])=>`<button class="chip ${c}" onclick="addBet(${v})">${t}</button>`).join('')}
+function betHTML(){return `<div class="zone"><div class="rack" id="rack"></div><div class="betspot" id="betstack"></div></div><div class="ctrl" id="betbox">
+ ${[[5000,'5千','k5'],[10000,'1万','k10'],[50000,'5万','k50'],[100000,'10万','k100'],[500000,'50万','k500'],[1000000,'100万','k1000']].map(([v,t,c])=>`<button class="chip ${c}" onclick="addBet(${v},this)">${t}</button>`).join('')}
  <button class="sec" onclick="if(!busy){bet=0;if(BA.on){BA.bets={P:0,B:0,T:0,PP:0,BP:0};bacSpots()}if(SB.on){SB.bets={};sbRender()}if(MS.on){MS.bets={};MS.render()}showBet()}">クリア</button><span id="bet"></span></div>`}
-function addBet(v){if(busy)return;if(bet+v<=money){bet+=v;if(BA.on){BA.bets[BA.sel]+=v;bacSpots()}if(SB.on){SB.bets[SB.sel]=(SB.bets[SB.sel]||0)+v;sbRender()}if(MS.on){MS.bets[MS.sel]=(MS.bets[MS.sel]||0)+v;MS.render()}showBet()}else say('돈이 부족해요.','（チップが足りません）')}
-function showBet(){$('#bet').innerHTML='ベット ₩'+fmt(bet)+'<span class="yen">'+yen(bet)+'</span>'}
+function addBet(v,btn){if(busy)return;if(bet+v<=money){bet+=v;if(BA.on){BA.bets[BA.sel]+=v;bacSpots()}if(SB.on){SB.bets[SB.sel]=(SB.bets[SB.sel]||0)+v;sbRender()}if(MS.on){MS.bets[MS.sel]=(MS.bets[MS.sel]||0)+v;MS.render()}showBet();if(btn){const t=BA.on?$('.spot.sel'):SB.on?$('.sbs.sel'):MS.on?$('.rc.sel,.bws.sel'):$('#betstack');if(t)flyChip(btn,t,DEN.find(d=>d[0]==v)[1])}}else say('돈이 부족해요.','（チップが足りません）')}
+function showBet(){$('#bet').innerHTML='ベット ₩'+fmt(bet)+'<span class="yen">'+yen(bet)+'</span>';renderBetStack();renderRack()}
 let MINBET=10000;function minOk(){if(bet<MINBET){say('최소 베팅은 '+fmt(MINBET)+'원입니다.','（最低ベットは₩'+fmt(MINBET)+'です）');return false}return true}
-function lockBet(on){document.querySelectorAll('#betbox button').forEach(b=>b.disabled=on)}
+function lockBet(on){betLocked=on;document.querySelectorAll('#betbox button').forEach(b=>b.disabled=on);renderRack()}
+/* ---------- チップの見た目（積み・飛ぶ・音） ---------- */
+let betLocked=false,muted=false;try{muted=localStorage.casinoMute=='1'}catch(e){}
+const DEN=[[1000000,'k1000','100万'],[500000,'k500','50万'],[100000,'k100','10万'],[50000,'k50','5万'],[10000,'k10','1万'],[5000,'k5','5千']];
+const shortW=a=>a>=10000?fmt(a/10000)+'万':fmt(a);
+function breakdown(a,rich){let r=a;const c=DEN.map(([d])=>{const n=Math.floor(r/d);r-=n*d;return n});
+ if(rich){let g=0;while(c.reduce((x,y)=>x+y,0)<34&&g++<300){let ok=false;for(let i=0;i<DEN.length-1;i++){const k=DEN[i][0]/DEN[i+1][0];if(c[i]>1&&c[i+1]+k<=18||c[i]==1&&c.reduce((x,y)=>x+y,0)<8&&c[i+1]+k<=18){c[i]--;c[i+1]+=k;ok=true;break}}if(!ok)break}}
+ return{c,rest:r}}
+function stackHTML(n,cls,label){let h='';for(let i=0;i<n;i++)h+=`<i class="cz ${cls}${i==n-1?' top':''}" style="bottom:${i*4}px"${i==n-1?` data-v="${label}"`:''}></i>`;return `<div class="stk" style="height:calc(var(--ch) + ${(n-1)*4}px)">${h}</div>`}
+function renderRack(){const el=$('#rack');if(!el)return;const a=Math.max(0,money-(betLocked?0:bet));const{c,rest}=breakdown(a,true);let h='';
+ DEN.forEach(([d,cls,lb],i)=>{let n=c[i];while(n>0){const k=Math.min(n,20);n-=k;h+=`<div class="tower">${stackHTML(k,cls,lb)}<small>${n?'':lb+'×'+c[i]}</small></div>`}});
+ el.innerHTML=h+(rest?`<small class="rest">+₩${fmt(rest)}</small>`:'')||'<small class="rest">チップがありません</small>'}
+function renderBetStack(){const el=$('#betstack');if(!el)return;const{c,rest}=breakdown(bet);let h='';
+ DEN.forEach(([d,cls,lb],i)=>{if(c[i])h+=stackHTML(Math.min(c[i],16),cls,lb)});
+ el.innerHTML=h+(bet?`<div class="amt">₩${fmt(bet)}</div>`:'')}
+function miniStack(a,max=6){const{c}=breakdown(a);const ch=[];DEN.forEach(([d,cls],i)=>{for(let j=0;j<c[i];j++)ch.push(cls)});const v=ch.slice(0,max);if(!v.length)v.push('k5');
+ return `<span class="mst" style="height:calc(var(--ch) + ${(v.length-1)*3}px)">${v.map((k,i)=>`<i class="cz ${k}" style="bottom:${i*3}px"></i>`).join('')}<em>₩${shortW(a)}</em></span>`}
+function flyChip(from,to,cls,delay=0){const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();if(!a.width||!b.width)return;const f=document.createElement('i');f.className='cz fly '+cls;
+ f.style.left=(a.left+a.width/2-20)+'px';f.style.top=(a.top+a.height/2-12)+'px';document.body.appendChild(f);
+ const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+ const an=f.animate([{transform:'translate(0,0) scale(1.25)'},{transform:`translate(${dx*.5}px,${dy*.5-50}px) scale(1.15)`},{transform:`translate(${dx}px,${dy}px) scale(1)`}],{duration:420,delay,easing:'cubic-bezier(.3,.6,.35,1)',fill:'both'});
+ an.onfinish=()=>{f.remove();clack()}}
+function payFx(gain){const rk=$('#rack');if(!rk)return;const src=$('#betstack')||$('#res');const{c}=breakdown(gain);const ch=[];DEN.forEach(([d,cls],i)=>{for(let j=0;j<c[i];j++)ch.push(cls)});
+ const n=Math.min(16,Math.max(3,ch.length));for(let i=0;i<n;i++)flyChip(src,rk,ch[i%Math.max(1,ch.length)]||'k5',i*70);
+ rk.classList.add('win');setTimeout(()=>rk.classList.remove('win'),n*70+900)}
+let AC=null;function clack(){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
+ [0,.028+Math.random()*.02].forEach(off=>{const len=.035,buf=AC.createBuffer(1,AC.sampleRate*len|0,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,5);
+ const s=AC.createBufferSource();s.buffer=buf;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=2800+Math.random()*1800;f.Q.value=1.6;const g=AC.createGain();g.gain.value=.55;s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t+off)})}catch(e){}}
+function toggleMute(){muted=!muted;try{localStorage.casinoMute=muted?'1':'0'}catch(e){}$('#mute').textContent=muted?'🔇':'🔊'}
+setTimeout(()=>{const m=$('#mute');if(m)m.textContent=muted?'🔇':'🔊'});
 
 /* ---------- Cards（実際の配り方に近いアニメーション） ---------- */
 const SUITS=['♠','♥','♦','♣'],RANKS=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
@@ -373,7 +421,7 @@ function bac(){
   <details class="tip"><summary>📖 ルール・説明</summary>韓国カジノで一番人気。PLAYERかBANKERの9に近い方を当てるだけ（絵札・10＝0、A＝1、合計の一の位）。3枚目は自動ルール。BANKER勝ちは5%コミッション。TIEは8倍（P/Bの賭けは返却）。ペアは最初の2枚が同じ数字で11倍。<br>本場では賭け額の一番大きい人がカードを「絞る（スクイーズ）」のが名物。最後の1枚はゆっくりめくります。</details>`);
   BA.on=true;bet=0;bacSpots();showBet();bacRoad();say('베팅해 주세요.','（ベットをどうぞ）');
 }
-function bacSpots(){$('#spots').innerHTML=Object.entries(BSPOT).map(([k,[n,o]])=>`<div class="spot s${k} ${BA.sel==k?'sel':''}" onclick="BA.sel='${k}';bacSpots()"><div>${n}</div><small>${o}</small><b>${BA.bets[k]?'₩'+fmt(BA.bets[k]):''}</b></div>`).join('')}
+function bacSpots(){$('#spots').innerHTML=Object.entries(BSPOT).map(([k,[n,o]])=>`<div class="spot s${k} ${BA.sel==k?'sel':''}" onclick="BA.sel='${k}';bacSpots()"><div>${n}</div><small>${o}</small><b>${BA.bets[k]?miniStack(BA.bets[k]):''}</b></div>`).join('')}
 function bacRoad(){$('#road').innerHTML=BA.road.slice(-60).map(x=>`<span class="bead ${x}">${{P:'P',B:'B',T:'T'}[x]}</span>`).join('')}
 const bv=c=>c.r<=7?c.r+2:c.r==12?1:0;const bt=h=>h.reduce((a,c)=>a+bv(c),0)%10;
 function bDraw(){return BA.shoe.cards.pop()}
@@ -426,7 +474,7 @@ function sicbo(){
   <details class="tip"><summary>📖 ルール・説明</summary>韓国カジノのサイコロゲームといえばこれ。3つのサイコロの合計や組み合わせを当てます。<b>大・小・奇・偶はゾロ目が出ると負け</b>（ここがカジノの取り分）。配当は卓ごとに微妙に違う（マカオ式はトリプル180倍・合計4/17は60倍など）ので、卓の配当表を見てから張りましょう。ここでは標準的な配当表です。</details>`);
   SB.on=true;SB.bets={};bet=0;sbRender();showBet();sbHist();say('베팅하세요.','（張ってください）');
 }
-function sbRender(){$('#sbg').innerHTML=SBS.map(s=>`<div class="sbs ${SB.sel==s.k?'sel':''} ${s.k[0]=='S'&&s.k.length<4?'tot':''} k_${s.k}" onclick="SB.sel='${s.k}';sbRender()"><div>${s.n}</div>${s.s?`<small>${s.s}</small>`:''}<small class="o">${s.o}</small>${SB.bets[s.k]?`<b>₩${fmt(SB.bets[s.k])}</b>`:''}</div>`).join('')}
+function sbRender(){$('#sbg').innerHTML=SBS.map(s=>`<div class="sbs ${SB.sel==s.k?'sel':''} ${s.k[0]=='S'&&s.k.length<4?'tot':''} k_${s.k}" onclick="SB.sel='${s.k}';sbRender()"><div>${s.n}</div>${s.s?`<small>${s.s}</small>`:''}<small class="o">${s.o}</small>${SB.bets[s.k]?`<b>${miniStack(SB.bets[s.k],4)}</b>`:''}</div>`).join('')}
 function sbHist(){$('#sbh').innerHTML=SB.hist.slice(-14).map(d=>{const s=d[0]+d[1]+d[2],t=d[0]==d[1]&&d[1]==d[2];return `<span class="bead ${t?'T':s>=11?'B':'P'}" title="${d.join('-')}">${s}</span>`}).join('')}
 async function sbRoll(){if(busy)return;const total=Object.values(SB.bets).reduce((a,b)=>a+b,0);
   if(!total)return say('베팅하세요.','（まず張ってください）');if(total<MINBET)return say('최소 베팅은 '+fmt(MINBET)+'원입니다.','（最低ベットは₩'+fmt(MINBET)+'です）');
@@ -562,7 +610,7 @@ async function thShowdown(){const S=TH.seats,live=S.map((s,i)=>i).filter(i=>!S[i
 const MS={on:false,sel:null,bets:{},render:()=>{}};
 const msTotal=()=>Object.values(MS.bets).reduce((a,b)=>a+b,0);
 function msSel(k){MS.sel=k;MS.render()}
-const chipTag=k=>MS.bets[k]?`<i class="chp">${MS.bets[k]>=10000?fmt(MS.bets[k]/10000)+'万':fmt(MS.bets[k])}</i>`:'';
+const chipTag=k=>MS.bets[k]?`<span class="chpS">${miniStack(MS.bets[k],3)}</span>`:'';
 
 /* ---------- ルーレット ---------- */
 const EU=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
